@@ -193,6 +193,7 @@ return {
       { "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
       { "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
       { "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+      { "<leader>ac", "<cmd>ClaudeCode --chrome<cr>", desc = "Claude with Chrome" },
       {
         "<leader>aA",
         function()
