@@ -1,1 +1,8 @@
 . "$HOME/.cargo/env"
+
+# Plannotator's data dir: one place for every client and server, the same as on
+# the Mac. Without this, Linux resolves it to $XDG_DATA_HOME/plannotator, but only
+# interactive zsh exports XDG_DATA_HOME -- so tool shells and Inbox-started agent
+# sessions land in ~/.plannotator and see a second, "never run" Inbox. An explicit
+# value wins over XDG_DATA_HOME. Must match the systemd units in config/systemd.
+export PLANNOTATOR_DATA_DIR="$HOME/.plannotator"

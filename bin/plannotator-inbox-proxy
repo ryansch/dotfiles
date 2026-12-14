@@ -27,7 +27,7 @@ from pathlib import Path
 
 DATA_DIR = Path(
     os.environ.get("PLANNOTATOR_DATA_DIR")
-    or Path.home() / ".local/share/plannotator"
+    or Path.home() / ".plannotator"
 )
 RECORD = DATA_DIR / "inbox" / "inbox.json"
 PLANNOTATOR = os.environ.get("PLANNOTATOR_BIN") or str(
