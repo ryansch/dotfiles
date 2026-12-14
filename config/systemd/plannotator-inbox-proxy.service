@@ -28,10 +28,9 @@ Environment=PATH=%h/.local/libexec/plannotator:%h/.local/bin:/usr/local/bin:/usr
 Environment=PLANNOTATOR_INBOX_TAILSCALE=1
 Environment=PN_PROXY_PORT=19500
 
-# Without this the unit's environment resolves the data dir to ~/.plannotator
-# rather than the XDG path the login shell uses, which would silently create a
-# second, empty Inbox. Keep it pointed at what `plannotator data-dir` prints.
-Environment=PLANNOTATOR_DATA_DIR=%h/.local/share/plannotator
+# Pinned to the same dir ~/.zshenv and the Inbox drop-in name, so the proxy
+# reads the Inbox's record from where the Inbox writes it.
+Environment=PLANNOTATOR_DATA_DIR=%h/.plannotator
 
 [Install]
 WantedBy=default.target
