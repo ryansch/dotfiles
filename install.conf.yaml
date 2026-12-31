@@ -75,15 +75,17 @@
           path: fonts/*
           relink: true
         # systemd user units for the Plannotator Inbox and its LAN proxy. Linux
-        # only; macOS would need launchd equivalents. plannotator-inbox.service
-        # itself is NOT tracked: Plannotator rewrites that file whenever its
-        # start-at-login item is turned on, so only the drop-in is ours.
-        ~/.config/systemd/user/plannotator-inbox-proxy.service:
-          path: config/systemd/plannotator-inbox-proxy.service
+        # only; macOS would need launchd equivalents. The Inbox unit is named
+        # local.plannotator.inbox-tailnet.service, never plannotator-inbox.service:
+        # Plannotator deletes a unit by that name every time the Inbox starts.
+        # Enable once per machine: systemctl --user enable --now
+        # local.plannotator.inbox-tailnet.service plannotator-inbox-proxy.service
+        ~/.config/systemd/user/local.plannotator.inbox-tailnet.service:
+          path: config/systemd/local.plannotator.inbox-tailnet.service
           create: true
           relink: true
-        ~/.config/systemd/user/plannotator-inbox.service.d/override.conf:
-          path: config/systemd/plannotator-inbox.service.d/override.conf
+        ~/.config/systemd/user/plannotator-inbox-proxy.service:
+          path: config/systemd/plannotator-inbox-proxy.service
           create: true
           relink: true
     - shell:

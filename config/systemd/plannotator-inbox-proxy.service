@@ -1,8 +1,8 @@
 [Unit]
 Description=LAN reverse proxy for the loopback-only Plannotator Inbox
 Documentation=https://docs.plannotator.ai/open-source/inbox
-After=network-online.target plannotator-inbox.service
-Wants=plannotator-inbox.service
+After=network-online.target local.plannotator.inbox-tailnet.service
+Wants=local.plannotator.inbox-tailnet.service
 Wants=network-online.target
 
 [Service]
@@ -28,7 +28,7 @@ Environment=PATH=%h/.local/libexec/plannotator:%h/.local/bin:/usr/local/bin:/usr
 Environment=PLANNOTATOR_INBOX_TAILSCALE=1
 Environment=PN_PROXY_PORT=19500
 
-# Pinned to the same dir ~/.zshenv and the Inbox drop-in name, so the proxy
+# Pinned to the same dir ~/.zshenv and the Inbox unit name, so the proxy
 # reads the Inbox's record from where the Inbox writes it.
 Environment=PLANNOTATOR_DATA_DIR=%h/.plannotator
 
