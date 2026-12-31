@@ -88,10 +88,6 @@
           path: config/systemd/plannotator-inbox-proxy.service
           create: true
           relink: true
-        ~/.config/systemd/user/plannotator-inbox.service.d/override.conf:
-          path: config/systemd/plannotator-inbox.service.d/override.conf
-          create: true
-          relink: true
     - shell:
         - fc-cache -vf ~/.fonts
 
