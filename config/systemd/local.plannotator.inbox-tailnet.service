@@ -26,6 +26,18 @@ Wants=network-online.target
 # oneshot + RemainAfterExit.
 Type=oneshot
 RemainAfterExit=yes
+
+# At boot this unit starts about a second before tailmixd's personal profile has
+# logged in, and a lingering user unit cannot order itself after a system unit.
+# The Inbox's first publish then fails ("Tailscale did not say who owns this
+# machine") and only an undocumented retry ~30s later gets it onto the tailnet.
+# So wait, through the shim on PATH, until the profile is Running and reports
+# its owner's login. Bounded by a 60s deadline (a failing `tailscale status`
+# takes ~2s, so counting tries would overrun TimeoutStartSec and fail the whole
+# start), and `-` lets the Inbox start locally anyway if the tailnet never comes
+# up. `$$` and `%%` are systemd's escapes for a literal `$` and `%`.
+ExecStartPre=-/bin/sh -c 'end=$$(($$(date +%%s) + 60)); until timeout 5 tailscale status --json 2>/dev/null | jq -e \'.BackendState == "Running" and ([.User[]?.LoginName // empty] | length > 0)\' >/dev/null 2>&1; do [ "$$(date +%%s)" -ge "$$end" ] && echo "tailnet not ready after 60s; starting the Inbox anyway" && exit 1; sleep 1; done'
+TimeoutStartSec=120
 ExecStart=%h/.local/bin/plannotator inbox --background --tailscale
 ExecStop=%h/.local/bin/plannotator inbox stop
 
@@ -49,6 +61,10 @@ Environment=PLANNOTATOR_ALLOWED_HOSTS=%l.lan,%l,%l.local,localhost,127.0.0.1
 EnvironmentFile=-%h/.config/plannotator/local.env
 
 Environment=PLANNOTATOR_BROWSER=none
+
+# `--tailscale` publishes only the Inbox this unit starts. With this set, an
+# Inbox restarted any other way (an agent's call, the LAN proxy) publishes too.
+Environment=PLANNOTATOR_INBOX_TAILSCALE=1
 
 # Keep the same as ~/.zshenv and plannotator-inbox-proxy.service, or the unit
 # starts a second, empty Inbox in a different data dir.
